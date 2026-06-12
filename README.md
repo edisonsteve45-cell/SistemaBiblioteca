@@ -53,4 +53,31 @@ Las relaciones permiten asociar cada préstamo con un usuario y un libro especí
 * Validación básica de datos para evitar registros duplicados.
 
 
+bade de datos:
 
+
+CREATE TABLE libros (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+titulo TEXT NOT NULL,
+autor TEXT NOT NULL,
+genero TEXT,
+disponible INTEGER DEFAULT 1
+);
+
+CREATE TABLE usuarios (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+nombre TEXT NOT NULL,
+email TEXT UNIQUE NOT NULL,
+telefono TEXT
+);
+
+CREATE TABLE prestamos (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+libro_id INTEGER NOT NULL,
+usuario_id INTEGER NOT NULL,
+fecha_prestamo TEXT NOT NULL,
+fecha_devolucion TEXT,
+estado TEXT DEFAULT 'activo',
+FOREIGN KEY (libro_id) REFERENCES libros(id),
+FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+);
